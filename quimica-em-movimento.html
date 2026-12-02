@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química em Movimento · Química 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#ebe2fa;--ink:#24173a;--muted:#5b4a7d;--purple:#4a2c85;--purple2:#6a45b0;--yellow:#f2c230;--yellow-soft:#f6d45a;--line:#d9c9f3}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.brand{font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+nav{position:sticky;top:0;z-index:5;background:var(--purple);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav button{border:0;background:none;cursor:pointer;font-family:inherit}
+nav a,nav button{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+nav button.on{background:var(--yellow);color:#241236}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.tab{display:none}.tab.on{display:block}
+.hero{background:#4a2c85;color:#fff;border-radius:20px;padding:40px 28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 0 12px}
+.hero h1 span{color:var(--yellow)}
+.hero p{max-width:560px;margin:0 0 18px;opacity:.92}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:1}
+.hero>*{position:relative;z-index:1}
+.btn{display:inline-block;background:var(--yellow);color:#241236;font-weight:700;border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn.alt{background:#4a2c85;color:#fff}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--purple);margin:0 0 6px}
+h2:after{content:"";display:block;width:64px;height:8px;background:var(--yellow);margin-top:10px;border-radius:4px}
+h3{font-size:1.15rem;margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surface);border-radius:16px;padding:16px}
+.card h3{margin:0 0 6px;color:var(--purple)}
+.note{background:var(--yellow-soft);color:#24173a;padding:12px 16px;border-radius:8px;margin:16px 0}
+.sim{background:var(--surface);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 6px 24px rgba(60,40,100,.08)}
+.sim h3{margin-top:0;color:var(--purple)}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 2px}
+input[type=range]{width:100%;accent-color:var(--purple2)}
+canvas{width:100%;max-width:100%;border-radius:12px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bar{height:34px;border-radius:10px;overflow:hidden;display:flex;font-weight:700;font-size:.8rem}
+.bar div{display:flex;align-items:center;justify-content:center;transition:width .5s;color:#fff;min-width:0;overflow:hidden}
+.phbar{height:18px;border-radius:9px;background:linear-gradient(90deg,#d9645c,#e79a5a,#e9c85a,#7fbf8a,#6bb8c4,#7a9fd6,#8f78c4);position:relative;margin:26px 0 8px}
+.phbar i{position:absolute;top:-8px;width:6px;height:34px;background:var(--ink);border-radius:3px;transform:translateX(-50%);transition:left .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:#4a2c85;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:.85rem;font-family:inherit}
+.chip:hover{background:var(--yellow);color:#241236}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:#4a2c85;color:#fff;text-align:left}th,td{padding:10px 12px}tbody tr:nth-child(even){background:var(--surface)}
+.tag{padding:2px 10px;border-radius:999px;font-weight:700;font-size:.78rem;color:#fff}
+.a{background:#c0584f}.n{background:#4f9a63}.b{background:#7a5cb0}
+.todo{border-radius:14px;padding:16px;margin:12px 0;background:var(--surface)}
+.todo b{color:var(--purple)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+.vwrap{max-width:300px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--bg);margin:10px 0;display:flex;align-items:center;justify-content:center}.vwrap iframe{width:100%;height:100%;border:0}.vph{color:var(--muted);padding:12px;text-align:center}.vin{width:100%;padding:10px 12px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+code{background:var(--yellow-soft);color:#24173a;padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<nav><button data-tab="inicio" class="on">Início</button><button data-tab="cinetica">Cinética</button><button data-tab="equilibrio">Equilíbrio</button><button data-tab="ph">pH e pOH</button><button data-tab="videos">Vídeos</button><button data-tab="enem">De olho no ENEM</button><button data-tab="referencias">Referências</button></nav>
+<main>
+<section id="t-inicio" class="tab on">
+<div class="hero">
+<h1>Química em <span>movimento</span></h1>
+<p>Por que algumas reações são rápidas e outras lentas? O que acontece quando uma reação "vai e volta"? E o que o pH diz sobre o suco de limão e o sabão? Explore, mexa nos controles e descubra.</p>
+<button class="btn" data-go="cinetica">Começar pela Cinética</button>
+</div>
+<div class="grid">
+<div class="card"><h3>Cinética</h3>Quão rápido a reação acontece e o que muda isso.</div>
+<div class="card"><h3>Equilíbrio</h3>Reações reversíveis e o Princípio de Le Chatelier.</div>
+<div class="card"><h3>pH e pOH</h3>Ácido, básico ou neutro: o que significa na prática.</div>
+</div>
+<div class="card"><b>Química 3 · IFMS Campus Ponta Porã · Profa. Jaqueline Appolari</b><br>Integrantes: David Bryan Gonzalez, [demais integrantes] · Turma: Informática 4, matutino</div>
+</section>
+<section id="t-cinetica" class="tab">
+<h2>Cinética Química</h2>
+<p>Estuda a <b>velocidade</b> das reações e os fatores que a alteram. Pela teoria das colisões, para reagir as partículas precisam <b>colidir</b>, com <b>energia suficiente</b> (energia de ativação) e <b>orientação favorável</b>.</p>
+<div class="grid">
+<div class="card"><h3>Temperatura</h3>Mais calor, partículas mais energéticas, mais colisões eficazes. Por isso a comida estraga mais rápido fora da geladeira.</div>
+<div class="card"><h3>Concentração</h3>Mais partículas por volume, mais colisões.</div>
+<div class="card"><h3>Superfície de contato</h3>Sólido em pedaços menores expõe mais área. Comprimido efervescente triturado reage mais rápido.</div>
+<div class="card"><h3>Catalisador</h3>Oferece um caminho com menor energia de ativação e não é consumido no total.</div>
+<div class="card"><h3>Pressão (gases)</h3>Maior pressão aumenta a concentração dos gases e as colisões.</div>
+</div>
+<div class="sim">
+<h3>Simulador: colisões e temperatura</h3>
+<canvas id="cv" width="900" height="260"></canvas>
+<label>Temperatura: <span id="tv">25</span> °C</label><input id="temp" type="range" min="0" max="100" value="25">
+<label>Concentração: <span id="cv2">30</span> partículas</label><input id="conc" type="range" min="10" max="80" value="30">
+<p>Colisões eficazes (contador): <b id="hits">0</b> <button class="btn alt" id="rst">Zerar</button></p>
+<p style="font-size:.85rem;color:var(--muted)">Modelo didático simplificado: o contador mostra a tendência, não valores de laboratório.</p>
+</div>
+<h3>Exemplos do dia a dia</h3>
+<div class="grid">
+<div class="card"><h3>Comprimido efervescente</h3>Inteiro ou triturado, em água fria ou morna: triturado e morna reage bem mais rápido (superfície de contato e temperatura).</div>
+<div class="card"><h3>Geladeira</h3>O frio diminui a velocidade das reações que estragam o alimento e a atividade dos microrganismos.</div>
+<div class="card"><h3>Palha de aço e prego</h3>Os dois são de ferro, mas a palha de aço enferruja muito mais rápido por ter muito mais superfície exposta ao ar.</div>
+<div class="card"><h3>Água oxigenada e batata</h3>Uma enzima da batata (catalase) age como catalisador e faz a água oxigenada borbulhar rapidamente.</div>
+<div class="card"><h3>Panela de pressão</h3>A pressão maior eleva a temperatura de ebulição da água, e o alimento cozinha mais depressa.</div>
+</div>
+<div class="note"><b>Energia de ativação:</b> é a energia mínima para os reagentes se transformarem. Catalisador diminui essa barreira, mas não altera a quantidade final de produto de uma reação em equilíbrio.</div>
+</section>
+<section id="t-equilibrio" class="tab">
+<h2>Equilíbrio Químico</h2>
+<p>Em uma <b>reação reversível</b> (⇌), reagentes formam produtos e produtos voltam a formar reagentes. No <b>equilíbrio</b>, as velocidades direta e inversa se igualam e as concentrações ficam constantes (a reação não parou).</p>
+<p>Nas equações, indicamos o estado físico: <b>(s)</b> sólido, <b>(l)</b> líquido, <b>(g)</b> gasoso e <b>(aq)</b> dissolvido em água.</p>
+<p><b>Princípio de Le Chatelier:</b> quando um sistema em equilíbrio sofre uma perturbação, ele se desloca no sentido que tende a minimizar essa perturbação.</p>
+<div class="sim">
+<h3>Simulador: N₂O₄(g) (incolor) ⇌ 2 NO₂(g) (marrom) · ΔH &gt; 0</h3>
+<div class="bar"><div id="b1" style="background:#9ca3af;width:50%">N₂O₄(g)</div><div id="b2" style="background:#92400e;width:50%">NO₂(g)</div></div>
+<div class="row">
+<button class="btn alt" data-p="addNO2">+ NO₂</button>
+<button class="btn alt" data-p="addN2O4">+ N₂O₄</button>
+<button class="btn alt" data-p="heat">Aquecer</button>
+<button class="btn alt" data-p="cool">Resfriar</button>
+<button class="btn alt" data-p="press">Aumentar pressão</button>
+<button class="btn alt" data-p="vac">Diminuir pressão</button>
+<button class="btn alt" data-p="cat">Catalisador</button>
+<button class="btn" data-p="reset">Reiniciar</button>
+</div>
+<p id="lc" style="font-weight:700;color:var(--purple)">Aperte um botão para perturbar o equilíbrio.</p>
+<p style="font-size:.85rem;color:var(--muted)">Barras são qualitativas. Aumentar a pressão favorece o lado com menos mols de gás (N₂O₄); aquecer favorece o sentido endotérmico (formação de NO₂).</p>
+</div>
+<h3>Exemplos do dia a dia</h3>
+<div class="grid">
+<div class="card"><h3>Refrigerante</h3>CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq). Ao abrir a garrafa, a pressão cai e o equilíbrio se desloca para liberar CO₂ (as bolhas). Quente, ele perde gás mais rápido.</div>
+<div class="card"><h3>Cavernas e estalactites</h3>CaCO₃(s) + CO₂(g) + H₂O(l) ⇌ Ca²⁺(aq) + 2 HCO₃⁻(aq). A água dissolve a rocha em um sentido, e o calcário se deposita no sentido contrário.</div>
+<div class="card"><h3>Altitude e oxigênio</h3>Hb(aq) + O₂(g) ⇌ HbO₂(aq), hemoglobina e oxi-hemoglobina. Com menos O₂ no ar, o equilíbrio se desloca para a esquerda, e o corpo se adapta produzindo mais hemácias com o tempo.</div>
+</div>
+<div class="note"><b>Atenção:</b> o catalisador acelera os dois sentidos igualmente, faz o equilíbrio ser atingido mais rápido, mas <b>não desloca</b> o equilíbrio nem altera a constante K.</div>
+</section>
+<section id="t-ph" class="tab">
+<h2>Equilíbrio iônico da água: pH e pOH</h2>
+<p>A água se ioniza levemente: <code>H₂O(l) ⇌ H⁺(aq) + OH⁻(aq)</code>. A 25 °C, <code>Kw = [H⁺]·[OH⁻] = 10⁻¹⁴</code>. Daí: <code>pH = −log[H⁺]</code>, <code>pOH = −log[OH⁻]</code> e <code>pH + pOH = 14</code>. Em pH &lt; 7 a solução é ácida, em pH = 7 neutra e em pH &gt; 7 básica (a 25 °C).</p>
+<div class="sim">
+<h3>Calculadora de pH e pOH</h3>
+<label>Digite um pH entre 0 e 14, ou escolha uma substância abaixo</label><input id="ph" type="number" min="0" max="14" step="0.1" value="7" class="vin">
+<p id="phout"></p>
+<p>Escolha uma substância:</p>
+<div class="chips" id="chips"></div>
+<p style="margin-top:14px"><a class="btn" target="_blank" rel="noopener" href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=pt_BR">Abrir simulador PhET da escala de pH</a></p>
+</div>
+<h3>Substâncias do cotidiano</h3>
+<div class="tw"><table><thead><tr><th>Substância</th><th>pH aproximado</th><th>Classe</th><th>Na prática</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="note">Valores de pH variam com marca, composição, concentração e temperatura. Os números acima são faixas típicas de referência, confirme com as fontes do grupo e, se possível, meça com papel indicador.</div>
+<h3>Exemplos do dia a dia</h3>
+<div class="grid">
+<div class="card"><h3>Repolho roxo</h3>Indicador natural: fica vermelho/rosa em meio ácido, roxo em meio neutro e azul/verde em meio básico. Dá para testar limão, vinagre e sabão.</div>
+<div class="card"><h3>Chuva ácida</h3>A chuva "normal" já é levemente ácida (CO₂ dissolvido, pH em torno de 5,6). Poluentes como óxidos de enxofre e nitrogênio deixam a chuva ainda mais ácida.</div>
+<div class="card"><h3>Solo e agricultura</h3>O pH do solo afeta a disponibilidade de nutrientes. Solos muito ácidos costumam receber calcário (calagem) para corrigir o pH.</div>
+<div class="card"><h3>Dentes e pH</h3>O esmalte (hidroxiapatita) dissolve mais em meio ácido, pois o H⁺ desloca o equilíbrio para a desmineralização. Veja a questão do ENEM 2024 na aba ENEM.</div>
+<div class="card"><h3>Sabão e detergente</h3>São básicos e removem gordura, mas pele e olhos são sensíveis a pH muito alto.</div>
+</div>
+<h3>O que isso significa quimicamente?</h3>
+<p>Ácido tem mais H⁺ que OH⁻ (corrói metais, azeda o sabor). Básico tem mais OH⁻ (escorregadio, dissolve gordura). A escala é logarítmica: cada unidade de pH muda a [H⁺] por 10 vezes. Acidez forte ou fraca é outra coisa: depende da ionização do ácido, não só da concentração.</p>
+</section>
+<section id="t-videos" class="tab">
+<h2>Vídeos da equipe</h2>
+<p>Regra da atividade: se o experimento for de Cinética, a observação do cotidiano deve ser de Equilíbrio/pH (ou o contrário).</p>
+<div class="grid">
+<div class="card"><h3>Vídeo 1 · O Experimento</h3><div class="vwrap" id="w1"></div><input class="vin" id="i1" placeholder="Cole aqui o link do YouTube"><b>Tema (Cinética):</b> comprimido efervescente em água gelada, natural e morna; depois inteiro e triturado. Só água e comprimido, em copos transparentes.<br><b>Responsável:</b> David<br><br><a class="btn alt" id="l1" target="_blank" rel="noopener" href="https://www.youtube.com">Abrir no YouTube</a></div>
+<div class="card"><h3>Vídeo 2 · Observação do cotidiano</h3><div class="vwrap" id="w2"></div><input class="vin" id="i2" placeholder="Cole aqui o link do YouTube"><b>Fenômeno (Equilíbrio):</b> refrigerante, CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq). Abrir uma garrafa gelada e outra em temperatura ambiente e comparar as bolhas.<br><b>Responsável:</b> David<br><br><a class="btn alt" id="l2" target="_blank" rel="noopener" href="https://www.youtube.com">Abrir no YouTube</a></div>
+</div>
+<div class="note" id="vnote">Cole o link do YouTube (Shorts ou vídeo comum) no campo de cada vídeo. Para deixar fixo no site, preencha <code>VIDEOS</code> no código, na seção de script.</div>
+</section>
+<section id="t-enem" class="tab">
+<h2>De olho no ENEM</h2>
+<p>Quatro questões resolvidas: duas de Cinética e duas de Equilíbrio. Cada uma com enunciado, alternativa correta e resolução passo a passo.</p>
+<div class="card"><h3>Cinética · ENEM 2022, questão 107</h3><small>2º dia, caderno azul</small><p><b>Enunciado (resumo):</b> na produção de etanol de 2ª geração, polissacarídeos da biomassa são convertidos em açúcares menores em meio ácido. Qual é a função do íon H⁺ nessa conversão?</p><p><b>Gabarito: C</b> (aumentar a velocidade da reação).</p><p><b>Resolução:</b> no esquema, o H⁺ participa do mecanismo e é regenerado no final, ou seja, não é consumido: é um catalisador. Catalisador diminui a energia de ativação e aumenta a velocidade. Ele não desloca o equilíbrio nem muda a constante K (descarta B e D), e dissolver reagentes ou formar ligações de hidrogênio não é o papel mostrado (A e E).</p></div>
+<div class="card"><h3>Cinética · ENEM 2020, questão 110</h3><small>2º dia, caderno azul</small><p><b>Enunciado (resumo):</b> nanomateriais catalíticos tornam processos industriais mais eficientes, gastam menos energia e geram menos resíduos porque aceleram a reação. Em que condições ocorrem as reações que dão êxito a essa tecnologia?</p><p><b>Gabarito: D</b> (maior superfície de contato).</p><p><b>Resolução:</b> partículas em escala nano expõem uma área enorme para a mesma massa, o que aumenta as colisões e a velocidade. Isso dispensa alta pressão ou alta temperatura, que gastariam mais energia, e energia de ativação elevada deixaria a reação mais lenta, não mais rápida.</p></div>
+<div class="card"><h3>Equilíbrio · ENEM 2025, questão 117</h3><small>2º dia, caderno azul</small><p><b>Enunciado (resumo):</b> TiO₂(s) + 2 Cl₂(g) ⇌ TiCl₄(g) + O₂(g). Depois de atingido o equilíbrio, como favorecer a formação de TiCl₄?</p><p><b>Gabarito: D</b> (aumentar a pressão parcial de Cl₂).</p><p><b>Resolução:</b> queremos deslocar o equilíbrio para a direita. Aumentar um reagente gasoso (Cl₂) faz isso, pelo Princípio de Le Chatelier. Mudar a pressão total não adianta, pois há 2 mol de gás de cada lado. Aumentar o O₂, que é produto, desloca para a esquerda. O TiO₂ é sólido e sua quantidade não altera o equilíbrio. Diminuir a temperatura favorece o sentido exotérmico, que aqui é o inverso.</p></div>
+<div class="card"><h3>Equilíbrio · ENEM 2024, questão 118</h3><small>2º dia, caderno azul</small><p><b>Enunciado (resumo):</b> a hidroxiapatita do esmalte dentário está em equilíbrio entre desmineralização e mineralização em meio aquoso. Considerando esse equilíbrio, qual creme dental, entre cinco opções, causa a maior desmineralização?</p><p><b>Gabarito: D</b> (creme IV).</p><p><b>Resolução:</b> o H⁺ é reagente da desmineralização. Mais H⁺ (pH menor) desloca o equilíbrio para a direita e dissolve mais o esmalte. Portanto, causa maior desmineralização o creme de menor pH, o mais ácido. Essa questão liga Equilíbrio e pH.</p></div>
+<p>Provas e gabaritos oficiais: <a target="_blank" rel="noopener" href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos">página do Inep</a>. A numeração é do caderno azul do 2º dia; em outras cores o número muda. Antes de entregar, confira o texto completo e o gabarito no caderno oficial do Inep e cole o enunciado original, se a professora pedir.</p>
+</section>
+<section id="t-referencias" class="tab">
+<h2>Referências</h2>
+<p>Livros de Química do Ensino Médio usados como base de estudo.</p>
+<div class="card"><p>FELTRE, Ricardo. <i>Química: Físico-Química</i>. v. 2. 7. ed. São Paulo: Moderna, 2008.</p><p>USBERCO, João; SALVADOR, Edgard. <i>Química: Físico-Química</i>. v. 2. 13. ed. São Paulo: Saraiva, 2014.</p><p>MORTIMER, Eduardo Fleury; MACHADO, Andréa Horta. <i>Química</i>. v. 2. 2. ed. São Paulo: Scipione, 2013.</p><p>PERUZZO, Francisco Miragaia; CANTO, Eduardo Leite do. <i>Química na abordagem do cotidiano: Físico-Química</i>. v. 2. 4. ed. São Paulo: Moderna, 2007.</p></div>
+<h3>Outros recursos</h3>
+<ul><li>Simulador PhET, escala de pH (Universidade do Colorado Boulder).</li><li>Inep: provas e gabaritos do ENEM 2020, 2022, 2024 e 2025 (caderno azul, 2º dia).</li><li>Imagens e diagramas: [autor/fonte de cada uma, se usarem].</li></ul>
+</section>
+</main>
+<footer>Química 3 · IFMS Campus Ponta Porã · David Bryan Gonzalez · Informática 4, matutino</footer>
+<script>
+(function(){
+const tabs=[...document.querySelectorAll('.tab')],btns=[...document.querySelectorAll('nav [data-tab]')];
+function go(k){tabs.forEach(t=>t.classList.toggle('on',t.id==='t-'+k));btns.forEach(b=>b.classList.toggle('on',b.dataset.tab===k));window.scrollTo(0,0)}
+btns.forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+})();
+(function(){
+/* Cinética */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),T=document.getElementById('temp'),C=document.getElementById('conc');
+let ps=[],hits=0;
+function mk(){ps=[];for(let i=0;i<+C.value;i++)ps.push({x:Math.random()*cv.width,y:Math.random()*cv.height,a:Math.random()*6.28,c:i%2})}
+mk();
+T.oninput=()=>document.getElementById('tv').textContent=T.value;
+C.oninput=()=>{document.getElementById('cv2').textContent=C.value;mk()};
+document.getElementById('rst').onclick=()=>{hits=0;document.getElementById('hits').textContent=0};
+function step(){if(!document.getElementById('t-cinetica').classList.contains('on')){requestAnimationFrame(step);return}
+const v=1+(+T.value)/100*5,th=3+(100-T.value)/100*0+0,thr=12;
+cx.clearRect(0,0,cv.width,cv.height);
+ps.forEach(p=>{p.x+=Math.cos(p.a)*v;p.y+=Math.sin(p.a)*v;if(p.x<0||p.x>cv.width){p.a=Math.PI-p.a}if(p.y<0||p.y>cv.height){p.a=-p.a}});
+for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j];if(a.c!==b.c&&Math.hypot(a.x-b.x,a.y-b.y)<10&&v>2.2&&Math.random()<.2){hits++;a.f=b.f=6}}
+ps.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,p.f>0?9:6,0,6.28);cx.fillStyle=p.f>0?'#facc15':(p.c?'#7c3aed':'#c4a6ff');cx.fill();if(p.f>0)p.f--});
+document.getElementById('hits').textContent=hits;requestAnimationFrame(step)}
+step();
+})();
+(function(){
+/* Le Chatelier */
+let q=50;const L={addNO2:[-12,'Adicionou NO₂: o sistema consome o excesso e desloca para a ESQUERDA (mais N₂O₄).'],addN2O4:[12,'Adicionou N₂O₄: desloca para a DIREITA (mais NO₂).'],heat:[14,'Aquecer: favorece o sentido endotérmico, DIREITA (mais NO₂, mais escuro).'],cool:[-14,'Resfriar: favorece o sentido exotérmico, ESQUERDA (mais N₂O₄, mais claro).'],press:[-12,'Mais pressão: favorece o lado com menos mols de gás (1 mol contra 2), ESQUERDA.'],vac:[12,'Menos pressão: favorece o lado com mais mols de gás, DIREITA.'],cat:[0,'Catalisador: acelera os dois sentidos, NÃO desloca o equilíbrio. Só chega mais rápido a ele.'],reset:[0,'Equilíbrio reiniciado.']};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,[d,t]=L[k];q=k==='reset'?50:Math.max(8,Math.min(92,q+d));
+document.getElementById('b1').style.width=(100-q)+'%';document.getElementById('b2').style.width=q+'%';document.getElementById('lc').textContent=t});
+})();
+(function(){
+/* pH */
+const S=[['Suco de limão',2,'Ácido, contém ácido cítrico'],['Vinagre',2.8,'Ácido, contém ácido acético'],['Café',5,'Levemente ácido'],['Shampoo / cosmético',5.5,'Levemente ácido, próximo da pele'],['Leite',6.6,'Quase neutro, levemente ácido'],['Água pura (25 °C)',7,'Neutra'],['Bicarbonato de sódio',8.3,'Levemente básico'],['Sabonete em barra',9.5,'Básico, dissolve gordura'],['Detergente / limpador',11,'Básico, cuidado com a pele'],['Água sanitária',12.5,'Muito básico, corrosivo']];
+const cls=p=>p<7?['Ácido','a']:p>7?['Básico','b']:['Neutro','n'];
+document.getElementById('tb').innerHTML=S.map(s=>{const c=cls(s[1]);return `<tr><td>${s[0]}</td><td>≈ ${s[1]}</td><td><span class="tag ${c[1]}">${c[0]}</span></td><td>${s[2]}</td></tr>`}).join('');
+const P=document.getElementById('ph');
+function upd(){const p=Math.min(14,Math.max(0,+P.value||0)),o=14-p,c=cls(p);
+document.getElementById('phout').innerHTML=`<b>pOH</b> = ${o.toFixed(1)} · <b>[H⁺]</b> = ${(10**-p).toExponential(1)} mol/L · <b>[OH⁻]</b> = ${(10**-o).toExponential(1)} mol/L · <span class="tag ${c[1]}">${c[0]}</span>`}
+P.oninput=upd;upd();
+document.getElementById('chips').innerHTML=S.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{P.value=S[b.dataset.i][1];upd()});
+})();
+(function(){
+/* Vídeos */
+const VIDEOS={1:'',2:''};
+function ytId(u){const m=(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''}
+function showVid(n,u){const id=ytId(u),w=document.getElementById('w'+n);
+if(!id){w.innerHTML='<p class="vph">O vídeo aparece aqui</p>';return}
+w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Vídeo '+n+'" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+document.getElementById('l'+n).href='https://www.youtube.com/watch?v='+id}
+[1,2].forEach(n=>{let u=VIDEOS[n];try{u=u||localStorage.getItem('vid'+n)||''}catch(e){}
+const i=document.getElementById('i'+n);i.value=u;showVid(n,u);if(ytId(VIDEOS[n]))i.style.display='none';
+i.onchange=e=>{showVid(n,e.target.value);try{localStorage.setItem('vid'+n,e.target.value)}catch(x){}}});
+
+if([1,2].every(n=>ytId(VIDEOS[n])))document.getElementById('vnote').style.display='none';
+})();
+</script>
+</body>
+</html>
